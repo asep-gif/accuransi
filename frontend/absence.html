@@ -274,6 +274,15 @@
     .js .rv,.js .rv .rv-t{opacity:1!important;transform:none!important;filter:none!important}
     *{animation:none!important;transition:none!important}
   }
+
+  /* ---- language toggle ---- */
+  .header-actions{display:flex;align-items:center;gap:12px}
+  .lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--surface)}
+  .lang-toggle button{appearance:none;background:transparent;border:0;color:var(--ink-soft);font:600 .78rem/1 'Sora',sans-serif;letter-spacing:.06em;padding:10px 12px;cursor:pointer;transition:background .2s,color .2s}
+  .lang-toggle button+button{border-left:1px solid var(--line)}
+  .lang-toggle button:hover{color:var(--azure)}
+  .lang-toggle button[aria-pressed="true"]{background:var(--azure);color:#fff}
+  .lang-toggle button:focus-visible{outline:2px solid var(--azure);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -699,5 +708,183 @@
   })();
 </script>
 
+<script>
+(function () {
+  var EN = {
+    "Fitur": "Features",
+    "Cara kerja": "How it works",
+    "Peran": "Roles",
+    "Harga": "Pricing",
+    "Tanya jawab": "FAQ",
+    "HRIS Absensi Multi-Perusahaan": "Multi-Company Attendance HRIS",
+    "Absensi yang benar-benar terjadi": "Attendance that truly happens",
+    "di lokasi kerja": "at the workplace",
+    "XenosHRIS mengunci check-in pada radius kantor, memverifikasinya dengan selfie, lalu merapikan cuti, lembur, shift, dan laporan kehadiran — untuk banyak perusahaan sekaligus.": "XenosHRIS locks check-in to the office radius, verifies it with a selfie, then organizes leave, overtime, shifts, and attendance reports — for many companies at once.",
+    "Minta Demo": "Request a Demo",
+    "Lihat fitur": "See features",
+    "Dipakai lewat aplikasi Android & iOS dan browser di HP maupun desktop.": "Available on Android & iOS apps and in the browser on mobile or desktop.",
+    "Shift Pagi · 08:00 – 17:00": "Morning Shift · 08:00 – 17:00",
+    "Contoh tampilan aplikasi karyawan": "Sample employee app screen",
+    "3 peran": "3 roles",
+    "Superadmin, Admin Perusahaan, Karyawan — satu halaman login": "Superadmin, Company Admin, Employee — one login page",
+    "Radius meter yang kamu tentukan lewat titik di peta": "A radius in meters you set from a point on the map",
+    "Tambah karyawan dan susun jadwal secara massal": "Add employees and build schedules in bulk",
+    "Notifikasi & support chat langsung antar peran": "Notifications & live support chat between roles",
+    "Semua yang dibutuhkan HR untuk berhenti mengejar absensi manual.": "Everything HR needs to stop chasing manual attendance.",
+    "Dari titik check-in sampai invoice bulanan — dikerjakan di satu sistem, bukan tersebar di grup chat dan spreadsheet.": "From the check-in point to the monthly invoice — handled in one system, not scattered across group chats and spreadsheets.",
+    "Karyawan hanya bisa Clock In saat berada dalam radius kantor. Sistem meminta foto selfie untuk verifikasi, sehingga titip absen tidak mungkin. Di luar radius, aplikasi menolak dengan pesan “Lokasi terlalu jauh”.": "Employees can only Clock In when they are within the office radius. The system asks for a selfie for verification, so buddy punching is impossible. Outside the radius, the app refuses with the message “Location too far”.",
+    "Jadwal & shift": "Schedules & shifts",
+    "Grid bulanan karyawan × tanggal. Buat shift (Pagi, Sore, Malam), lakukan bulk assignment untuk banyak karyawan sekaligus, atau impor seluruh jadwal dari template Excel.": "A monthly employee × date grid. Create shifts (Morning, Afternoon, Night), bulk-assign many employees at once, or import an entire schedule from an Excel template.",
+    "Cuti, lembur & reimbursement": "Leave, overtime & reimbursement",
+    "Diajukan langsung dari HP dengan lampiran. Saldo cuti tahunan dihitung otomatis dari tanggal kontrak.": "Submitted straight from the phone with attachments. Annual leave balance is calculated automatically from the contract date.",
+    "Approval berjenjang": "Multi-level approval",
+    "Perubahan jadwal lewat supervisor dulu, lalu admin. Jadwal ter-update otomatis saat disetujui.": "Schedule changes go to the supervisor first, then the admin. The schedule updates automatically once approved.",
+    "Laporan kehadiran & cuti": "Attendance & leave reports",
+    "Rekap per periode dan per departemen, log kehadiran per hari, export ke": "Summaries by period and department, daily attendance logs, export to",
+    "Multi-perusahaan (SaaS)": "Multi-company (SaaS)",
+    "Superadmin mengelola banyak perusahaan, kuota karyawan, dan invoice — dihitung otomatis dan diunduh sebagai PDF.": "The Superadmin manages many companies, employee quotas, and invoices — calculated automatically and downloadable as PDF.",
+    "Setup geofencing mandiri": "Self-service geofencing setup",
+    "Admin memilih titik kantor di peta dan mengatur radius sendiri. Cocok untuk banyak cabang.": "Admins pick the office point on the map and set the radius themselves. Ideal for multiple branches.",
+    "Admin perusahaan chat langsung dengan tim Accuransi untuk pertanyaan teknis atau billing.": "Company admins chat directly with the Accuransi team about technical or billing questions.",
+    "Dari perusahaan baru sampai karyawan Clock In pertama.": "From a new company to the first employee Clock In.",
+    "Empat langkah onboarding yang berurutan — masing-masing dipegang peran yang berbeda.": "Four sequential onboarding steps — each handled by a different role.",
+    "Daftarkan perusahaan": "Register the company",
+    "Buat perusahaan baru dengan kuota karyawan, harga per karyawan, dan masa langganan. Akun admin perusahaan dibuat otomatis.": "Create a new company with an employee quota, price per employee, and subscription period. The company admin account is created automatically.",
+    "Admin perusahaan": "Company admin",
+    "Atur kantor & data master": "Set up offices & master data",
+    "Tandai lokasi kantor di peta dan tentukan radius. Isi departemen, jabatan, level, status, lalu buat shift kerja.": "Mark the office location on the map and set the radius. Fill in departments, positions, levels, statuses, then create work shifts.",
+    "Tambah karyawan & jadwal": "Add employees & schedules",
+    "Input manual atau impor dari Excel. Susun jadwal bulan berjalan dengan bulk assignment.": "Enter manually or import from Excel. Build the current month's schedule with bulk assignment.",
+    "Karyawan": "Employee",
+    "Login & mulai absensi": "Log in & start clocking in",
+    "Buka aplikasi di HP, izinkan lokasi, Clock In dengan selfie, dan ajukan cuti atau lembur saat dibutuhkan.": "Open the app on the phone, allow location, Clock In with a selfie, and request leave or overtime when needed.",
+    "Peran & akses": "Roles & access",
+    "Satu login, tiga dashboard.": "One login, three dashboards.",
+    "Sistem mengarahkan setiap pengguna ke tampilan yang sesuai perannya — tanpa aplikasi terpisah.": "The system routes every user to the view that matches their role — no separate apps.",
+    "Operator SaaS · seluruh platform": "SaaS operator · entire platform",
+    "Kelola semua perusahaan & kuota": "Manage all companies & quotas",
+    "Buat invoice + preview & PDF": "Create invoices + preview & PDF",
+    "Atur branding (nama & logo aplikasi)": "Set branding (app name & logo)",
+    "Support chat dengan admin perusahaan": "Support chat with company admins",
+    "Admin Perusahaan": "Company Admin",
+    "Satu perusahaan · data internal": "One company · internal data",
+    "Kelola karyawan, jabatan & peran": "Manage employees, positions & roles",
+    "Atur lokasi kantor & shift": "Set office locations & shifts",
+    "Proses approval cuti, lembur, jadwal": "Process leave, overtime, and schedule approvals",
+    "Laporan kehadiran & export Excel": "Attendance reports & Excel export",
+    "Data pribadi · tampilan mobile": "Personal data · mobile view",
+    "Clock In / Clock Out dengan GPS": "Clock In / Clock Out with GPS",
+    "Lihat jadwal shift & riwayat absensi": "View shift schedule & attendance history",
+    "Ajukan cuti, lembur, reimbursement": "Request leave, overtime, reimbursement",
+    "Cek saldo cuti & kelola profil": "Check leave balance & manage profile",
+    "Bayar per karyawan, ditagih per perusahaan.": "Pay per employee, billed per company.",
+    "Model langganan sederhana yang ikut ukuran tim kamu.": "A simple subscription model that scales with your team.",
+    "Langganan SaaS": "SaaS Subscription",
+    "Per karyawan / bulan": "Per employee / month",
+    "— sesuai kuota perusahaan": "— based on company quota",
+    "Tagihan dihitung otomatis: jumlah karyawan × harga per karyawan, dengan masa langganan yang bisa diperpanjang kapan saja.": "Billing is calculated automatically: number of employees × price per employee, with a subscription period you can extend at any time.",
+    "Kuota karyawan fleksibel per perusahaan": "Flexible employee quota per company",
+    "Invoice otomatis, bisa di-preview dan diunduh PDF": "Automatic invoices, previewable and downloadable as PDF",
+    "Multi-cabang dalam satu perusahaan tanpa biaya tambahan": "Multiple branches in one company at no extra cost",
+    "Aplikasi Android, iOS, dan web sudah termasuk": "Android, iOS, and web apps included",
+    "Mulai dengan demo": "Start with a demo",
+    "Kami bantu siapkan satu perusahaan percobaan, atur geofencing kantor kamu, dan tunjukkan alur absensi end-to-end. Harga per karyawan menyesuaikan jumlah tim.": "We'll help set up a trial company, configure your office geofencing, and walk you through the end-to-end attendance flow. Price per employee adjusts to your team size.",
+    "Pertanyaan yang paling sering muncul.": "Frequently asked questions.",
+    "Bisakah karyawan titip absen dari rumah?": "Can employees have someone clock in for them from home?",
+    "Tidak. Check-in hanya diterima jika perangkat berada di dalam radius kantor yang ditentukan admin, dan sistem meminta foto selfie sebagai verifikasi. Perusahaan juga dapat mengaktifkan pendaftaran wajah (face recognition) untuk lapisan tambahan.": "No. Check-in is only accepted when the device is within the office radius set by the admin, and the system requires a selfie for verification. Companies can also enable face enrollment (face recognition) as an extra layer.",
+    "Bagaimana kalau karyawan bertugas di luar kantor?": "What if employees work outside the office?",
+    "Admin bisa mengatur beberapa titik lokasi atau menyesuaikan radius per cabang. Bila di luar area yang diizinkan, aplikasi menampilkan pesan “Lokasi terlalu jauh” dan mencatat kondisi tersebut.": "Admins can set multiple location points or adjust the radius per branch. Outside the permitted area, the app shows the message “Location too far” and records it.",
+    "Platform apa saja yang didukung?": "Which platforms are supported?",
+    "Aplikasi karyawan tersedia untuk Android dan iOS, serta lewat browser di HP maupun desktop. Dashboard admin dan superadmin berjalan di browser.": "The employee app is available for Android and iOS, and in the browser on mobile or desktop. The admin and superadmin dashboards run in the browser.",
+    "Apakah butuh koneksi internet?": "Does it need an internet connection?",
+    "Ya. Aplikasi memerlukan internet untuk memuat peta geofencing, mengirim foto verifikasi, dan menyinkronkan data absensi secara real-time.": "Yes. The app needs internet to load the geofencing map, send verification photos, and sync attendance data in real time.",
+    "Bagaimana saldo cuti dihitung?": "How is the leave balance calculated?",
+    "Standarnya 12 hari per tahun, dihitung sejak tanggal mulai kontrak karyawan. Hanya cuti berstatus “Disetujui” yang mengurangi saldo; pengajuan yang menunggu atau ditolak tidak berpengaruh.": "The default is 12 days per year, counted from the employee's contract start date. Only leave with “Approved” status reduces the balance; pending or rejected requests have no effect.",
+    "Bisakah satu akun mengelola banyak perusahaan?": "Can one account manage multiple companies?",
+    "Ya. Peran Superadmin mengelola seluruh perusahaan di platform, termasuk billing dan branding, sementara setiap Admin Perusahaan hanya melihat datanya sendiri.": "Yes. The Superadmin role manages every company on the platform, including billing and branding, while each Company Admin sees only their own data.",
+    "Siap pindah dari absensi manual?": "Ready to move off manual attendance?",
+    "Lihat bagaimana XenosHRIS menutup celah titip absen dan merapikan seluruh administrasi kehadiran timmu.": "See how XenosHRIS closes the buddy-punching loophole and tidies up all of your team's attendance admin.",
+    "Minta Demo via WhatsApp": "Request a Demo via WhatsApp",
+    "Platform HRIS absensi berbasis SaaS · multi-perusahaan · Android, iOS & web": "SaaS attendance HRIS platform · multi-company · Android, iOS & web"
+  };
+  var META_EN = "XenosHRIS — SaaS employee attendance app with geofenced check-in, selfie verification, shift scheduling, leave, overtime, and attendance reports.";
+  var WA_EN = "Hello Accuransi, I would like to schedule a XenosHRIS demo for my company.";
+  var KEY = "accuransi-lang";
+  var lang = "id";
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    lang = (q === "en" || q === "id") ? q : (localStorage.getItem(KEY) === "en" ? "en" : "id");
+  } catch (e) {}
+
+  var nodes = [];
+  (function collect() {
+    var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        return n.parentNode && /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var n;
+    while ((n = tw.nextNode())) {
+      var key = n.nodeValue.replace(/\s+/g, " ").trim();
+      if (!EN.hasOwnProperty(key)) continue;
+      var m = n.nodeValue.match(/^(\s*)[\s\S]*?(\s*)$/);
+      nodes.push({ node: n, id: n.nodeValue, en: m[1] + EN[key] + m[2] });
+    }
+  })();
+
+  var meta = document.querySelector('meta[name="description"]');
+  var metaId = meta ? meta.getAttribute("content") : "";
+  var waLinks = [].slice.call(document.querySelectorAll('a[href*="wa.me/"]')).map(function (a) {
+    return { el: a, id: a.getAttribute("href") };
+  });
+
+  // Toggle in the top bar, grouped with the Login button.
+  var bar = document.querySelector("header .bar");
+  if (bar) {
+    var group = document.createElement("div");
+    group.className = "header-actions";
+    var wrap = document.createElement("div");
+    wrap.className = "lang-toggle";
+    wrap.setAttribute("role", "group");
+    wrap.setAttribute("aria-label", "Language / Bahasa");
+    ["id", "en"].forEach(function (code) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = code.toUpperCase();
+      b.setAttribute("data-lang", code);
+      wrap.appendChild(b);
+    });
+    var login = bar.querySelector(":scope > a.btn");
+    group.appendChild(wrap);
+    if (login) { bar.insertBefore(group, login); group.appendChild(login); } else bar.appendChild(group);
+  }
+
+  function apply() {
+    var en = lang === "en";
+    document.documentElement.lang = lang;
+    nodes.forEach(function (r) {
+      var want = en ? r.en : r.id;
+      if (r.node.nodeValue !== want) r.node.nodeValue = want;
+    });
+    if (meta) meta.setAttribute("content", en ? META_EN : metaId);
+    waLinks.forEach(function (w) {
+      w.el.setAttribute("href", en ? w.id.replace(/text=[^&]*/, "text=" + encodeURIComponent(WA_EN)) : w.id);
+    });
+    [].forEach.call(document.querySelectorAll(".lang-toggle button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest(".lang-toggle button[data-lang]");
+    if (!b) return;
+    lang = b.getAttribute("data-lang");
+    try { localStorage.setItem(KEY, lang); } catch (err) {}
+    apply();
+  });
+
+  apply();
+})();
+</script>
 </body>
 </html>
